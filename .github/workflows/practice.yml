@@ -1,0 +1,20 @@
+name: Practise Sequential Workflow
+on: 
+  push: 
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get The Code With Checkout Actions
+        uses: actions/checkout@v4
+      - name: Install Node Js With Setup Action
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install Dependencies With Shell Command
+        run: npm install
+      - name: Run Lint Test With Shell Command
+        run: npm run lint
