@@ -10,6 +10,8 @@ jobs:
     steps:
       - name: Get The Code With Checkout Actions
         uses: actions/checkout@v4
+      - name: Display the Copied Code
+        run: ls  
       - name: Install Node Js With Setup Action
         uses: actions/setup-node@v4
         with:
