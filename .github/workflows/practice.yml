@@ -35,3 +35,21 @@ jobs:
       
       - name: Run Test To Check The Program For Any Errors
         run: npm run test
+  
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get The Code
+        uses: actions/checkout@v4
+      - name: Install NodeJs
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install Dependencies
+        run: npm install
+      
+      - name: Run Lint Test To Check The Code For Syntax Errors
+        run: npm run lint
+
+      - name: Build The Project With Shell Command
+        run: npm run build
